@@ -29,3 +29,7 @@ Après `waitpid()`, on regarde comment le programme s'est terminé :
 ## Q5 – Temps d'exécution
 On appelle `clock_gettime(CLOCK_MONOTONIC)` avant le `fork()` et après le `waitpid()`. La différence donne la durée de la commande en ms, ex. `enseash [exit:0|10ms] %`.
 On utilise `CLOCK_MONOTONIC` car elle ne change pas si on modifie l'heure du système.
+
+## Q6 – Commandes avec arguments
+On découpe la ligne en mots : chaque espace est remplacé par `'\0'` et on garde l'adresse du début de chaque mot dans un tableau `argv` terminé par `NULL`.
+Ex. `ls -l /tmp` devient `{"ls", "-l", "/tmp", NULL}`. On lance ensuite `execvp(argv[0], argv)`.
