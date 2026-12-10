@@ -1,1 +1,30 @@
-# enseash-tp
+# enseash – TP Programmation système
+
+Binôme : Sako Djakaridja – Naeem Sufiane
+
+Micro shell en C qui lance des commandes et affiche leur code de retour.
+
+Compilation :
+```
+gcc -Wall -Wextra -o enseash enseash_qX.c
+./enseash
+```
+
+## Q1 – Message d'accueil
+On affiche le message de bienvenue et le prompt avec `write()` (pas de `printf`, comme demandé).
+
+## Q2 – Exécuter une commande
+On lit la commande avec `read()`, puis on fait un `fork()`.
+Le fils lance la commande avec `execvp()`, le père attend la fin avec `waitpid()`, puis on réaffiche le prompt.
+Le `fork()` est obligatoire, sinon `exec` remplacerait notre shell.
+
+## Q3 – Quitter le shell
+Le shell s'arrête avec la commande `exit` ou avec `Ctrl+D` (`read()` renvoie 0). Il affiche alors `Bye bye...`.
+
+## Q4 – Code de retour dans le prompt
+Après `waitpid()`, on regarde comment le programme s'est terminé :
+- fin normale : on affiche le code de retour, ex. `enseash [exit:0] %`
+- tué par un signal : on affiche le numéro du signal, ex. `enseash [sign:9] %`
+
+## Q5 – Temps d'exécution (en cours)
+On utilise `clock_gettime()` avant et après la commande pour calculer sa durée en ms, ex. `enseash [exit:0|10ms] %`.
