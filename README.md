@@ -26,5 +26,6 @@ Après `waitpid()`, on regarde comment le programme s'est terminé :
 - fin normale : on affiche le code de retour, ex. `enseash [exit:0] %`
 - tué par un signal : on affiche le numéro du signal, ex. `enseash [sign:9] %`
 
-## Q5 – Temps d'exécution (en cours)
-On utilise `clock_gettime()` avant et après la commande pour calculer sa durée en ms, ex. `enseash [exit:0|10ms] %`.
+## Q5 – Temps d'exécution
+On appelle `clock_gettime(CLOCK_MONOTONIC)` avant le `fork()` et après le `waitpid()`. La différence donne la durée de la commande en ms, ex. `enseash [exit:0|10ms] %`.
+On utilise `CLOCK_MONOTONIC` car elle ne change pas si on modifie l'heure du système.
