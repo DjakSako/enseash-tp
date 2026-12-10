@@ -4,7 +4,7 @@ Binôme : Sako Djakaridja – Naeem Sufiane - 2G1 TP6
 
 Micro shell en C qui lance des commandes et affiche leur code de retour.
 
-Dans ce README pour chaque question, on explique **ce qu'on a codé**, **pourquoi**, avec un lien vers le code.
+Dans ce README pour chaque question, on explique **ce qu'on a codé**, avec un lien vers le code.
 
 ## Compiler et lancer
 
