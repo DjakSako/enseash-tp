@@ -38,10 +38,6 @@ Code : [`enseash_q1.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash
 - Le fils appelle `execvp()` : il est remplacé par la commande (ex. `ls`).
 - Le **père** (notre shell) attend la fin du fils avec `waitpid()`, puis réaffiche le prompt.
 
-**Pourquoi `fork()` ?** `exec` remplace le programme qui l'appelle. Sans `fork`, notre shell serait remplacé par `ls` et s'arrêterait après.
-
-**Et si la commande n'existe pas ?** `execvp` échoue et revient. Le fils fait alors `_exit()` pour ne pas continuer à tourner comme un deuxième shell.
-
 Code : [`enseash_q2.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q2.c)
 
 ---
@@ -83,8 +79,6 @@ Code : [`enseash_q4.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash
 - on la relit [après le `waitpid()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L95-L96),
 - [`elapsed_time_ms()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L56-L59) calcule la différence en millisecondes (secondes × 1000 + nanosecondes / 1 000 000).
 
-**Pourquoi `CLOCK_MONOTONIC` ?** Cette horloge avance toujours, même si on change l'heure de l'ordinateur. Avec l'heure « réelle », on pourrait obtenir une durée fausse ou négative.
-
 Code : [`enseash_q5.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c)
 
 ---
@@ -93,7 +87,7 @@ Code : [`enseash_q5.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash
 
 **Ce qu'on fait :** on peut maintenant taper `ls -l`, `echo hello world`, `sleep 2`…
 
-**Le problème :** avant, `ls -l` était vu comme un seul programme nommé `"ls -l"`, qui n'existe pas.
+
 
 **Comment :** [`parse_arguments()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c#L61-L84) découpe la ligne en mots :
 - chaque espace est remplacé par `'\0'` (fin de chaîne),
@@ -106,8 +100,5 @@ Code : [`enseash_q5.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash
 
 Puis le fils lance [`execvp(argv[0], argv)`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c#L118).
 
-**Pourquoi `NULL` à la fin ?** `execvp` ne connaît pas la taille du tableau : c'est le `NULL` qui lui dit où s'arrêter. C'est pour ça qu'on garde toujours une case libre pour lui.
-
-**Pourquoi `execvp` ?** Le `p` veut dire qu'il cherche la commande dans le `PATH` : on peut taper `ls` au lieu de `/bin/ls`.
 
 Code : [`enseash_q6.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c)
