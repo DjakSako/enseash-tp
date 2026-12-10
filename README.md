@@ -1,6 +1,6 @@
 # enseash – TP Programmation système
 
-Binôme : Sako Djakaridja – Naeem Sufiane
+Binôme : Sako Djakaridja – Naeem Sufiane - 2G1 TP6
 
 Micro shell en C qui lance des commandes et affiche leur code de retour.
 
