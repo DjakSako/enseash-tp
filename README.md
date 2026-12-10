@@ -20,8 +20,6 @@ gcc -Wall -Wextra -o enseash enseash_q6.c
 
 **Comment :** on a écrit une petite fonction [`write_all()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q1.c#L10-L21) qui appelle `write()` jusqu'à ce que tout le message soit écrit.
 
-**Pourquoi une boucle ?** `write()` peut écrire moins d'octets que demandé. La boucle garantit que tout le texte s'affiche.
-
 Code : [`enseash_q1.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q1.c)
 
 ---
