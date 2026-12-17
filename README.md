@@ -117,3 +117,11 @@ wc -l < filelist.txt    -> wc lit filelist.txt au lieu du clavier
 Les redirections sont faites [dans le fils, juste avant `execvp`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c#L149-L156), pour que seul la commande soit redirigée et pas notre shell.
 
 Code : [`enseash_q7.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c)
+
+## Q8 – Pipe `|`
+
+**Ce qu'on fait :** `ls | wc -l` envoie la sortie de `ls` dans l'entrée de `wc`.
+
+**Comment :** `split_pipeline()` coupe la ligne au niveau du `|`. `run_pipeline()` crée un tube avec `pipe()`, puis lance deux fils : le premier branche sa sortie sur le tube (`dup2` sur `STDOUT`), le second branche son entrée sur le tube (`dup2` sur `STDIN`). Le père ferme les deux bouts du tube et attend les deux fils. Le prompt affiche le code de retour de la commande de droite.
+
+Code : [`enseash_q8.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q8.c)
