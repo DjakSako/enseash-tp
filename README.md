@@ -9,9 +9,9 @@ Dans ce README pour chaque question, on explique **ce qu'on a codé**, avec un l
 ## Compiler et lancer
 
 Chaque question a son propre fichier (`enseash_q1.c`, `enseash_q2.c`, …). Chaque fichier reprend le précédent et ajoute une fonctionnalité.
-
+N est le numéro de la question
 ```
-gcc -Wall -Wextra -o enseash enseash_q6.c
+gcc -Wall -Wextra -o enseash enseash_qN.c
 ./enseash
 ```
 ## Q1 – Afficher un message d'accueil
@@ -75,9 +75,11 @@ Code : [`enseash_q4.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash
 **Ce qu'on fait :** le prompt affiche aussi la durée : `enseash [exit:0|10ms] %`.
 
 **Comment :**
-- on lit l'heure [avant le `fork()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L77),
-- on la relit [après le `waitpid()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L95-L96),
-- [`elapsed_time_ms()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L56-L59) calcule la différence en millisecondes (secondes × 1000 + nanosecondes / 1 000 000).
+- on lit l'heure avec `clock_gettime(CLOCK_MONOTONIC)` [avant le `fork()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L73-L76),
+- on la relit [après le `waitpid()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L91-L92),
+- [`elapsed_ms()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c#L52-L57) calcule la différence en millisecondes (secondes × 1000 + nanosecondes / 1 000 000).
+
+`CLOCK_MONOTONIC` est une horloge qui ne change pas si on modifie l'heure du système.
 
 Code : [`enseash_q5.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q5.c)
 
@@ -87,18 +89,31 @@ Code : [`enseash_q5.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash
 
 **Ce qu'on fait :** on peut maintenant taper `ls -l`, `echo hello world`, `sleep 2`…
 
-
-
-**Comment :** [`parse_arguments()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c#L61-L84) découpe la ligne en mots :
-- chaque espace est remplacé par `'\0'` (fin de chaîne),
-- on garde l'adresse du début de chaque mot dans un tableau `argv`,
-- le tableau se termine par `NULL`.
+**Comment :** [`parse_args()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c#L54-L64) découpe la ligne en mots avec `strtok`, en utilisant l'espace et la tabulation comme séparateurs. Les mots sont rangés dans un tableau `argv` terminé par `NULL` :
 
 ```
 "ls -l /tmp"  ->  argv = { "ls", "-l", "/tmp", NULL }
 ```
 
-Puis le fils lance [`execvp(argv[0], argv)`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c#L118).
-
+Puis le fils lance [`execvp(argv[0], argv)`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c#L104).
 
 Code : [`enseash_q6.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q6.c)
+
+---
+
+## Q7 – Redirections `<` et `>`
+
+**Ce qu'on fait :** on peut écrire la sortie d'une commande dans un fichier, ou lire son entrée depuis un fichier :
+```
+ls > filelist.txt       -> le résultat de ls est écrit dans filelist.txt
+wc -l < filelist.txt    -> wc lit filelist.txt au lieu du clavier
+```
+
+**Comment :** [`setup_redirections()`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c#L70-L110) parcourt les mots de la commande :
+- `<` : on [ouvre le fichier en lecture](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c#L79), puis [`dup2(fd, STDIN_FILENO)`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c#L83) le met à la place de l'entrée standard,
+- `>` : on [ouvre le fichier en écriture](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c#L93) (créé s'il n'existe pas, vidé s'il existe), puis `dup2(fd, STDOUT_FILENO)` le met à la place de la sortie standard,
+- `<`, `>` et le nom du fichier sont retirés de `argv` : `ls > f.txt` devient `{"ls", NULL}`.
+
+Les redirections sont faites [dans le fils, juste avant `execvp`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c#L149-L156), pour que seul la commande soit redirigée et pas notre shell.
+
+Code : [`enseash_q7.c`](https://github.com/DjakSako/enseash-tp/blob/main/enseash_q7.c)
